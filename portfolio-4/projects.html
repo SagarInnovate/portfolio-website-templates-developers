@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Alex Johnson - Full Stack Developer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Isotope for filtering -->
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            50: '#f9fafb',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                            950: '#030712',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'scale-in': 'scaleIn 0.3s ease-out',
+                        'bounce-subtle': 'bounceSubtle 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.5)' },
+                            '100%': { boxShadow: '0 0 30px rgba(59, 130, 246, 0.8)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(100px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        bounceSubtle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .glass {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6, #0ea5e9, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.3) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .magnetic {
+            transition: transform 0.3s ease;
+        }
+        
+        .magnetic:hover {
+            transform: translateY(-5px);
+        }
+        
+        .theme-toggle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .dark .theme-toggle {
+            background: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+        }
+        
+        /* Project card animations */
+        .project-item {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .project-item.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        
+        /* Filter buttons active state */
+        .filter-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Project stats animation */
+        .project-stat {
+            animation: countUp 2s ease-out;
+        }
+        
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Enhanced button animations */
+        .btn-enhanced {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-enhanced:hover::before {
+            left: 100%;
+        }
+        
+        /* Project modal styles */
+        .project-modal {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal-content {
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-white dark:bg-dark-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Theme Toggle -->
+    <div class="fixed top-6 right-6 z-50">
+        <button id="theme-toggle" class="theme-toggle p-3 rounded-full text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110">
+            <i class="fas fa-sun text-lg theme-icon-light"></i>
+            <i class="fas fa-moon text-lg theme-icon-dark hidden"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-40 glass backdrop-blur-md transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="text-2xl font-bold font-mono text-gradient">
+                    &lt;AJ/&gt;
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#home" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Home</a>
+                    <a href="index.html#about" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">About</a>
+                    <a href="index.html#skills" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Skills</a>
+                    <a href="index.html#services" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Services</a>
+                    <a href="projects.html" class="nav-link text-primary-600 dark:text-primary-400">Projects</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Contact</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="index.html#contact" class="btn-enhanced bg-gradient-to-r from-primary-600 to-secondary-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                        Let's Talk
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-700 dark:text-gray-300" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-dark-900 shadow-lg transform -translate-y-full opacity-0 transition-all duration-300" id="mobile-menu">
+            <div class="px-6 py-4 space-y-4">
+                <a href="index.html#home" class="block text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Home</a>
+                <a href="index.html#about" class="block text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">About</a>
+                <a href="index.html#skills" class="block text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Skills</a>
+                <a href="index.html#services" class="block text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Services</a>
+                <a href="projects.html" class="block text-primary-600 dark:text-primary-400">Projects</a>
+                <a href="index.html#contact" class="block text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Projects Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-primary-50 via-white to-secondary-50 dark:from-dark-950 dark:via-dark-900 dark:to-dark-950 hero-pattern">
+        <div class="container mx-auto px-6">
+            <!-- Breadcrumb -->
+            <div class="mb-8" data-aos="fade-up">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="text-center mb-16">
+                <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight" data-aos="fade-up" data-aos-delay="100">
+                    My <span class="text-gradient">Projects</span>
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="200">
+                    Explore my complete portfolio of projects spanning web development, mobile applications, 
+                    and innovative digital solutions. Each project represents a unique challenge and creative solution.
+                </p>
+
+                <!-- Project Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 project-stat" data-count="25">0</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Total Projects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 project-stat" data-count="15">0</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Happy Clients</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 project-stat" data-count="5">0</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Awards Won</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-gradient mb-2 project-stat" data-count="100">0</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">% Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Filter Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16" data-aos="fade-up">
+                <button class="filter-btn active px-6 py-3 rounded-full font-medium transition-all duration-300 bg-gray-100 dark:bg-dark-800 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400" data-filter="*">
+                    All Projects
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium transition-all duration-300 bg-gray-100 dark:bg-dark-800 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400" data-filter=".web">
+                    Web Apps
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium transition-all duration-300 bg-gray-100 dark:bg-dark-800 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400" data-filter=".mobile">
+                    Mobile Apps
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium transition-all duration-300 bg-gray-100 dark:bg-dark-800 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400" data-filter=".design">
+                    UI/UX Design
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium transition-all duration-300 bg-gray-100 dark:bg-dark-800 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400" data-filter=".ecommerce">
+                    E-commerce
+                </button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-item web ecommerce" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card group relative overflow-hidden rounded-xl shadow-lg bg-white dark:bg-dark-800 magnetic cursor-pointer" onclick="openProjectModal('project1')">
+                        <div class="aspect-w-16 aspect-h-10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" 
+                                 alt="E-commerce Platform" 
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-6 text-white">
+                                <div class="flex gap-2 mb-4">
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">E-commerce Platform</h3>
+                                <p class="text-sm opacity-90">Full-featured e-commerce solution with advanced analytics</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 text-xs rounded-full">React</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 text-xs rounded-full">Node.js</span>
+                                <span class="px-2 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300 text-xs rounded-full">MongoDB</span>
+                                <span class="px-2 py-1 bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300 text-xs rounded-full">Stripe</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">E-commerce Platform</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Modern e-commerce solution with advanced features, real-time analytics, and seamless payment integration.</p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">
+                                    <i class="far fa-calendar mr-1"></i>
+                                    Dec 2023
+                                </span>
+                                <span class="text-green-600 dark:text-green-400 font-medium">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    Completed
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-item mobile" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card group relative overflow-hidden rounded-xl shadow-lg bg-white dark:bg-dark-800 magnetic cursor-pointer" onclick="openProjectModal('project2')">
+                        <div class="aspect-w-16 aspect-h-10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop" 
+                                 alt="Task Manager App" 
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-6 text-white">
+                                <div class="flex gap-2 mb-4">
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">TaskFlow Pro</h3>
+                                <p class="text-sm opacity-90">AI-powered task management with team collaboration</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300 text-xs rounded-full">React Native</span>
+                                <span class="px-2 py-1 bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300 text-xs rounded-full">Firebase</span>
+                                <span class="px-2 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300 text-xs rounded-full">Redux</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">TaskFlow Pro</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">AI-powered task management app with smart prioritization and real-time team collaboration features.</p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">
+                                    <i class="far fa-calendar mr-1"></i>
+                                    Nov 2023
+                                </span>
+                                <span class="text-green-600 dark:text-green-400 font-medium">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    Completed
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-item design" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-card group relative overflow-hidden rounded-xl shadow-lg bg-white dark:bg-dark-800 magnetic cursor-pointer" onclick="openProjectModal('project3')">
+                        <div class="aspect-w-16 aspect-h-10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&h=600&fit=crop" 
+                                 alt="Design System" 
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-6 text-white">
+                                <div class="flex gap-2 mb-4">
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">Nova Design System</h3>
+                                <p class="text-sm opacity-90">Comprehensive component library and design guidelines</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300 text-xs rounded-full">Figma</span>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 text-xs rounded-full">Storybook</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 text-xs rounded-full">React</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Nova Design System</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Comprehensive design system with 100+ components, detailed documentation, and Figma integration.</p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">
+                                    <i class="far fa-calendar mr-1"></i>
+                                    Oct 2023
+                                </span>
+                                <span class="text-yellow-600 dark:text-yellow-400 font-medium">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    In Progress
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-item web" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-card group relative overflow-hidden rounded-xl shadow-lg bg-white dark:bg-dark-800 magnetic cursor-pointer" onclick="openProjectModal('project4')">
+                        <div class="aspect-w-16 aspect-h-10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop" 
+                                 alt="Analytics Dashboard" 
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-6 text-white">
+                                <div class="flex gap-2 mb-4">
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">Analytics Dashboard</h3>
+                                <p class="text-sm opacity-90">Real-time data visualization and reporting platform</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 text-xs rounded-full">Vue.js</span>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 text-xs rounded-full">D3.js</span>
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 text-xs rounded-full">Python</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Analytics Dashboard</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Real-time analytics dashboard with interactive charts and automated insights for business intelligence.</p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">
+                                    <i class="far fa-calendar mr-1"></i>
+                                    Sep 2023
+                                </span>
+                                <span class="text-green-600 dark:text-green-400 font-medium">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    Completed
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-item mobile" data-aos="fade-up" data-aos-delay="500">
+                    <div class="project-card group relative overflow-hidden rounded-xl shadow-lg bg-white dark:bg-dark-800 magnetic cursor-pointer" onclick="openProjectModal('project5')">
+                        <div class="aspect-w-16 aspect-h-10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=600&fit=crop" 
+                                 alt="Travel App" 
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-6 text-white">
+                                <div class="flex gap-2 mb-4">
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">TravelBuddy</h3>
+                                <p class="text-sm opacity-90">Smart travel planning with AR features</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300 text-xs rounded-full">Flutter</span>
+                                <span class="px-2 py-1 bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300 text-xs rounded-full">Dart</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 text-xs rounded-full">Maps API</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">TravelBuddy</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Smart travel companion app with AR navigation, local recommendations, and offline trip planning.</p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">
+                                    <i class="far fa-calendar mr-1"></i>
+                                    Aug 2023
+                                </span>
+                                <span class="text-green-600 dark:text-green-400 font-medium">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    Completed
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-item web ecommerce" data-aos="fade-up" data-aos-delay="600">
+                    <div class="project-card group relative overflow-hidden rounded-xl shadow-lg bg-white dark:bg-dark-800 magnetic cursor-pointer" onclick="openProjectModal('project6')">
+                        <div class="aspect-w-16 aspect-h-10 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&h=600&fit=crop" 
+                                 alt="Blog Platform" 
+                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                            <div class="p-6 text-white">
+                                <div class="flex gap-2 mb-4">
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300" onclick="event.stopPropagation()">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">DevBlog Pro</h3>
+                                <p class="text-sm opacity-90">Modern blogging platform for developers</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300 text-xs rounded-full">Next.js</span>
+                                <span class="px-2 py-1 bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300 text-xs rounded-full">Sanity</span>
+                                <span class="px-2 py-1 bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300 text-xs rounded-full">Tailwind</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">DevBlog Pro</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Modern blogging platform for developers with markdown support, syntax highlighting, and community features.</p>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500 dark:text-gray-400">
+                                    <i class="far fa-calendar mr-1"></i>
+                                    Jul 2023
+                                </span>
+                                <span class="text-green-600 dark:text-green-400 font-medium">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    Completed
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-16" data-aos="fade-up">
+                <button class="btn-enhanced bg-gradient-to-r from-primary-600 to-secondary-600 text-white px-8 py-4 rounded-full hover:shadow-xl transition-all duration-300 transform hover:scale-105 magnetic">
+                    <span class="flex items-center gap-2">
+                        Load More Projects
+                        <i class="fas fa-arrow-down"></i>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary-600 to-secondary-600 text-white">
+        <div class="container mx-auto px-6 text-center" data-aos="fade-up">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                Ready to Start Your Project?
+            </h2>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto mb-8">
+                Let's collaborate to bring your vision to life with innovative technology and creative design solutions.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="btn-enhanced bg-white text-primary-600 px-8 py-4 rounded-full hover:shadow-xl transition-all duration-300 transform hover:scale-105 magnetic">
+                    <span class="flex items-center gap-2">
+                        Start a Project
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="index.html#about" class="glass border-2 border-white text-white px-8 py-4 rounded-full hover:bg-white hover:text-primary-600 transition-all duration-300 magnetic">
+                    Learn More About Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-dark-800 border-t border-gray-200 dark:border-dark-700">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <a href="index.html" class="text-2xl font-bold font-mono text-gradient mb-4 block">
+                        &lt;AJ/&gt;
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 max-w-md">
+                        Passionate full-stack developer creating innovative web solutions that bring ideas to life with cutting-edge technology and creative design.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-dark-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-all duration-300">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-dark-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-all duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-dark-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-dark-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 hover:bg-primary-100 dark:hover:bg-primary-900/30 transition-all duration-300">
+                            <i class="fab fa-dribbble"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html#home" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Home</a></li>
+                        <li><a href="index.html#about" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">About</a></li>
+                        <li><a href="index.html#skills" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Skills</a></li>
+                        <li><a href="projects.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Projects</a></li>
+                        <li><a href="index.html#contact" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Web Development</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Mobile Apps</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">UI/UX Design</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-300">Consulting</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-dark-700 mt-8 pt-8 text-center">
+                <p class="text-gray-600 dark:text-gray-400">
+                    &copy; 2024 Alex Johnson. All rights reserved. Built with ❤️ and lots of ☕
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-primary-600 to-secondary-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 opacity-0 invisible z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="project-modal fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 invisible transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-dark-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white dark:bg-dark-800 border-b border-gray-200 dark:border-dark-700 p-6 flex items-center justify-between">
+                <h2 id="modal-title" class="text-2xl font-bold text-gray-900 dark:text-gray-100"></h2>
+                <button onclick="closeProjectModal()" class="w-10 h-10 bg-gray-100 dark:bg-dark-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors duration-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="p-6">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIconLight = document.querySelector('.theme-icon-light');
+        const themeIconDark = document.querySelector('.theme-icon-dark');
+        
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.classList.toggle('dark', currentTheme === 'dark');
+        updateThemeIcons(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            const newTheme = isDark ? 'light' : 'dark';
+            
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcons(newTheme);
+        });
+
+        function updateThemeIcons(theme) {
+            if (theme === 'dark') {
+                themeIconLight.classList.add('hidden');
+                themeIconDark.classList.remove('hidden');
+            } else {
+                themeIconLight.classList.remove('hidden');
+                themeIconDark.classList.add('hidden');
+            }
+        }
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.contains('opacity-100');
+            
+            if (isOpen) {
+                mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                mobileMenu.classList.add('opacity-0', '-translate-y-full');
+            } else {
+                mobileMenu.classList.remove('opacity-0', '-translate-y-full');
+                mobileMenu.classList.add('opacity-100', 'translate-y-0');
+            }
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/80', 'dark:bg-dark-950/80');
+            } else {
+                navbar.classList.remove('bg-white/80', 'dark:bg-dark-950/80');
+            }
+        });
+
+        // Project Stats Counter Animation
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 50);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                element.textContent = Math.floor(start);
+                
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                }
+            }, 50);
+        }
+
+        // Animate counters when in view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    animateCounter(counter, target);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-stat').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Project Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectItems = document.querySelectorAll('.project-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                // Filter projects
+                projectItems.forEach(item => {
+                    if (filter === '*' || item.classList.contains(filter.slice(1))) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.classList.remove('hidden');
+                        }, 10);
+                    } else {
+                        item.classList.add('hidden');
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Magnetic Effect
+        document.querySelectorAll('.magnetic').forEach(element => {
+            element.addEventListener('mousemove', (e) => {
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                element.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                element.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Project Modal
+        const projectModal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+
+        const projectData = {
+            project1: {
+                title: 'E-commerce Platform',
+                description: 'A comprehensive e-commerce solution built with modern technologies, featuring advanced product management, real-time analytics, secure payment processing, and responsive design.',
+                technologies: ['React', 'Node.js', 'MongoDB', 'Stripe', 'AWS', 'Redis'],
+                features: [
+                    'Advanced product filtering and search',
+                    'Real-time inventory management',
+                    'Secure payment processing with Stripe',
+                    'Admin dashboard with analytics',
+                    'Responsive design for all devices',
+                    'SEO optimized pages'
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop'
+                ],
+                liveUrl: 'https://example.com',
+                githubUrl: 'https://github.com/example'
+            },
+            project2: {
+                title: 'TaskFlow Pro',
+                description: 'AI-powered task management application with smart prioritization, team collaboration features, and cross-platform synchronization.',
+                technologies: ['React Native', 'Firebase', 'Redux', 'OpenAI API', 'Node.js'],
+                features: [
+                    'AI-powered task prioritization',
+                    'Real-time team collaboration',
+                    'Cross-platform synchronization',
+                    'Smart notifications',
+                    'Offline functionality',
+                    'Advanced analytics'
+                ],
+                images: [
+                    'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=600&fit=crop'
+                ],
+                liveUrl: 'https://example.com',
+                githubUrl: 'https://github.com/example'
+            },
+            // Add more project data as needed
+        };
+
+        function openProjectModal(projectId) {
+            const project = projectData[projectId];
+            if (!project) return;
+
+            modalTitle.textContent = project.title;
+            modalContent.innerHTML = `
+                <div class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <img src="${project.images[0]}" alt="${project.title}" class="w-full rounded-lg shadow-lg">
+                        </div>
+                        <div>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">${project.description}</p>
+                            <div class="mb-4">
+                                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">Technologies Used:</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${project.technologies.map(tech => `
+                                        <span class="px-3 py-1 bg-primary-100 text-primary-800 dark:bg-primary-900/30 dark:text-primary-300 text-sm rounded-full">${tech}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="${project.liveUrl}" target="_blank" class="btn-enhanced bg-gradient-to-r from-primary-600 to-secondary-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-300">
+                                    <i class="fas fa-external-link-alt mr-2"></i>
+                                    Live Demo
+                                </a>
+                                <a href="${project.githubUrl}" target="_blank" class="bg-gray-100 dark:bg-dark-700 text-gray-700 dark:text-gray-300 px-6 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-dark-600 transition-colors duration-300">
+                                    <i class="fab fa-github mr-2"></i>
+                                    Source Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Key Features:</h3>
+                        <ul class="grid md:grid-cols-2 gap-2">
+                            ${project.features.map(feature => `
+                                <li class="flex items-center gap-2 text-gray-600 dark:text-gray-400">
+                                    <i class="fas fa-check text-green-500"></i>
+                                    ${feature}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            projectModal.classList.remove('opacity-0', 'invisible');
+            projectModal.classList.add('opacity-100', 'visible');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.remove('opacity-100', 'visible');
+            projectModal.classList.add('opacity-0', 'invisible');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeProjectModal();
+            }
+        });
+
+        // Console Easter Egg
+        console.log(`
+        ╔══════════════════════════════════════╗
+        ║       Welcome to my Projects!        ║
+        ║                                      ║
+        ║   Built with modern technologies:    ║
+        ║   • Tailwind CSS                     ║
+        ║   • AOS Animations                   ║
+        ║   • Advanced Filtering               ║
+        ║   • Interactive Modals               ║
+        ║                                      ║
+        ║   Interested in collaboration?       ║
+        ║   Let's build something amazing!     ║
+        ╚══════════════════════════════════════╝
+        `);
+    </script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Chen | Digital Innovator</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+   <!-- Theme Toggle -->
+<div class="theme-toggle-container" style="margin: 10rem;">
+    <label class="theme-toggle">
+        <input type="checkbox" id="themeToggle" aria-label="Toggle theme" style="display: none;" checked>
+        <span class="toggle-track">
+            <span class="toggle-thumb">
+                <i class="fas fa-sun light-icon"></i>
+                <i class="fas fa-moon dark-icon"></i>
+            </span>
+        </span>
+    </label>
+</div>
+
+    <!-- Mouse Follower Gradient -->
+    <div class="mouse-follower-gradient"></div>
+
+    <!-- Page Transition -->
+    <div class="page-transition"></div>
+
+    <!-- Background Elements -->
+    <div class="background-elements">
+        <div class="grid-overlay"></div>
+        <div class="noise-overlay"></div>
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">D<span class="accent">.</span></div>
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#hero" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                    <li class="nav-item"><a href="#expertise" class="nav-link">Expertise</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <div class="toggle-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-wrapper">
+            <ul class="mobile-nav-list">
+                <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+                <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+                <li><a href="#expertise" class="mobile-nav-link">Expertise</a></li>
+                <li><a href="#about" class="mobile-nav-link">About</a></li>
+                <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-nav-footer">
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                </div>
+                <div class="mobile-email">
+                    <a href="mailto:hello@danielchen.com">hello@danielchen.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-subtitle" data-splitting>SOFTWARE ARCHITECT & AI ENGINEER</div>
+                    <h1 class="hero-title" data-splitting>Building <span class="gradient-text">intelligent</span> digital systems</h1>
+                    <p class="hero-description">Specializing in high-performance distributed systems, machine learning architectures, and algorithm optimization. Crafting elegant solutions to complex problems.</p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=800&q=80" alt="Daniel Chen">
+                        <div class="image-backdrop"></div>
+                        <div class="image-effects">
+                            <div class="effect-line"></div>
+                            <div class="effect-line"></div>
+                            <div class="effect-line"></div>
+                        </div>
+                    </div>
+                    <div class="tech-badges">
+                        <div class="tech-badge">
+                            <i class="fas fa-brain"></i>
+                            <span>Neural Networks</span>
+                        </div>
+                        <div class="tech-badge">
+                            <i class="fas fa-server"></i>
+                            <span>Distributed Systems</span>
+                        </div>
+                        <div class="tech-badge">
+                            <i class="fas fa-code-branch"></i>
+                            <span>Algorithm Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <div class="arrows">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Showcase -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-title-container">
+                        <div class="section-subtitle">FEATURED WORK</div>
+                        <h2 class="section-title">Breakthrough <span class="gradient-text">projects</span></h2>
+                    </div>
+                    <div class="section-actions">
+                        <div class="projects-filter">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="ai">AI</button>
+                            <button class="filter-btn" data-filter="systems">Systems</button>
+                            <button class="filter-btn" data-filter="web">Web</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="projects-showcase">
+                    <!-- Project Card 1 -->
+                    <article class="project-card" data-category="ai">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?ixlib=rb-4.0.3&w=800&q=80" alt="NeuroFlow">
+                            <div class="image-overlay"></div>
+                        </div>
+                        <div class="project-details">
+                            <h3 class="project-title">NeuroFlow</h3>
+                            <div class="project-tags">
+                                <span class="tag">Deep Learning</span>
+                                <span class="tag">Computer Vision</span>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p class="project-description">A neural network architecture that achieves state-of-the-art performance on image segmentation tasks with 40% less computational overhead.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Project Card 2 -->
+                    <article class="project-card" data-category="systems">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&w=800&q=80" alt="Quantum Mesh">
+                            <div class="image-overlay"></div>
+                        </div>
+                        <div class="project-details">
+                            <h3 class="project-title">Quantum Mesh</h3>
+                            <div class="project-tags">
+                                <span class="tag">Distributed Systems</span>
+                                <span class="tag">Go</span>
+                                <span class="tag">Kubernetes</span>
+                            </div>
+                            <p class="project-description">A scalable, fault-tolerant distributed computing framework that handles real-time data processing across thousands of nodes.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Project Card 3 -->
+                    <article class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&w=800&q=80" alt="Fusion Analytics">
+                            <div class="image-overlay"></div>
+                        </div>
+                        <div class="project-details">
+                            <h3 class="project-title">Fusion Analytics</h3>
+                            <div class="project-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">GraphQL</span>
+                                <span class="tag">WebGL</span>
+                            </div>
+                            <p class="project-description">A real-time analytics dashboard with interactive 3D visualizations for complex data streams, used by Fortune 500 companies.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Project Card 4 -->
+                    <article class="project-card" data-category="ai">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&w=800&q=80" alt="AlgaLearn">
+                            <div class="image-overlay"></div>
+                        </div>
+                        <div class="project-details">
+                            <h3 class="project-title">AlgaLearn</h3>
+                            <div class="project-tags">
+                                <span class="tag">Reinforcement Learning</span>
+                                <span class="tag">TensorFlow</span>
+                                <span class="tag">C++</span>
+                            </div>
+                            <p class="project-description">An adaptive learning system that personalizes educational content based on individual learning patterns and cognitive models.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="section-footer">
+                    <a href="#" class="btn btn-outline">View All Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise Section -->
+        <section id="expertise" class="expertise-section">
+            <div class="container">
+                <div class="section-header centered">
+                    <div class="section-title-container">
+                        <div class="section-subtitle">CORE EXPERTISE</div>
+                        <h2 class="section-title">Technical <span class="gradient-text">proficiency</span></h2>
+                    </div>
+                </div>
+                
+                <div class="expertise-grid">
+                    <div class="expertise-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="category-title">Artificial Intelligence</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Deep Learning</span>
+                                    <span class="skill-percentage">95%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Computer Vision</span>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Natural Language Processing</span>
+                                    <span class="skill-percentage">88%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 88%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="expertise-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <h3 class="category-title">Distributed Systems</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">System Architecture</span>
+                                    <span class="skill-percentage">92%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Cloud Infrastructure</span>
+                                    <span class="skill-percentage">94%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 94%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Microservices</span>
+                                    <span class="skill-percentage">89%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 89%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="expertise-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="category-title">Software Development</h3>
+                        </div>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Algorithm Design</span>
+                                    <span class="skill-percentage">96%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 96%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Full-Stack Development</span>
+                                    <span class="skill-percentage">91%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 91%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info">
+                                    <span class="skill-name">Performance Optimization</span>
+                                    <span class="skill-percentage">93%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 93%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tech-stack">
+                    <div class="stack-title">Technologies I Work With</div>
+                    <div class="stack-items">
+                        <div class="stack-item" data-tooltip="Python">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="stack-item" data-tooltip="TensorFlow">
+                            <i class="fab fa-tensorflow"></i>
+                        </div>
+                        <div class="stack-item" data-tooltip="React">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <div class="stack-item" data-tooltip="Node.js">
+                            <i class="fab fa-node-js"></i>
+                        </div>
+                        <div class="stack-item" data-tooltip="AWS">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <div class="stack-item" data-tooltip="Docker">
+                            <i class="fab fa-docker"></i>
+                        </div>
+                        <div class="stack-item" data-tooltip="Go">
+                            <i class="fab fa-golang"></i>
+                        </div>
+                        <div class="stack-item" data-tooltip="GraphQL">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-container">
+                    <div class="about-image-container">
+                        <div class="about-image">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&w=800&q=80" alt="Daniel Chen - Profile">
+                            <div class="image-backdrop"></div>
+                        </div>
+                        <div class="experience-badge">
+                            <div class="badge-content">
+                                <span class="years">8+</span>
+                                <span class="text">Years of Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <div class="section-subtitle">ABOUT ME</div>
+                        <h2 class="section-title">Building the future through <span class="gradient-text">code</span></h2>
+                        
+                        <div class="about-text">
+                            <p>As a Software Architect and AI Engineer with over 8 years of experience, I specialize in designing and implementing complex distributed systems and machine learning solutions that solve real-world problems.</p>
+                            <p>My work spans from designing neural network architectures for computer vision to building scalable cloud infrastructure that handles millions of users. I believe in writing clean, efficient code and creating systems that are both powerful and maintainable.</p>
+                            
+                            <div class="about-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">50+</div>
+                                    <div class="stat-label">Projects Completed</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">12</div>
+                                    <div class="stat-label">Research Papers</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">18</div>
+                                    <div class="stat-label">Industry Awards</div>
+                                </div>
+                            </div>
+                            
+                            <div class="about-cta">
+                                <a href="#" class="btn btn-primary">Download Resume</a>
+                                <a href="#contact" class="btn btn-outline">Contact Me</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header centered">
+                    <div class="section-title-container">
+                        <div class="section-subtitle">GET IN TOUCH</div>
+                        <h2 class="section-title">Let's create something <span class="gradient-text">exceptional</span></h2>
+                    </div>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Email</h3>
+                                <p><a href="mailto:hello@danielchen.com">hello@danielchen.com</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Location</h3>
+                                <p>San Francisco, California</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Social</h3>
+                                <div class="social-links">
+                                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="social-link"><i class="fab fa-medium-m"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container">
+                        <form class="contact-form">
+                            <div class="form-header">
+                                <h3>Send a Message</h3>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <input type="text" id="name" required class="form-input">
+                                    <label for="name" class="form-label">Your Name</label>
+                                    <div class="input-line"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <input type="email" id="email" required class="form-input">
+                                    <label for="email" class="form-label">Your Email</label>
+                                    <div class="input-line"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <input type="text" id="subject" required class="form-input">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <div class="input-line"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <textarea id="message" required class="form-input form-textarea"></textarea>
+                                    <label for="message" class="form-label">Your Message</label>
+                                    <div class="input-line"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">D<span class="accent">.</span></div>
+                    <p>Creating meaningful digital experiences through technology and innovation.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Navigation</h3>
+                        <ul>
+                            <li><a href="#hero">Home</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#expertise">Expertise</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Social</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Daniel Chen. All rights reserved.</p>
+                <a href="#hero" class="back-to-top">
+                    <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="script.js"></script>
+</body>
+</html>
